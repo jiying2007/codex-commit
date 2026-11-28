@@ -239,3 +239,30 @@ test('canonical staged and committed receipt diffs remain identical after render
  assert.equal(result.stdout,staged);
  assert.equal(repository.fingerprintDiff(result.stdout),repository.fingerprintDiff(staged));
 });
+
+test('real text-forced binary rename to a text suffix stays metadata-only through Commit Safe', async t => {
+  const root=fixture(t);
+  git(root,['config','user.name','fixture']);
+  git(root,['config','user.email','fixture@example.invalid']);
+  write(root,'.gitattributes','* diff\n');
+  const padding='\0\n'+Array.from({length:300},(_,i)=>'unchanged '+String(i).padStart(4,'0')+'\n').join('');
+  write(root,'firmware/image.BIN',padding+privateSentinel+'-before\n');
+  git(root,['add','--all']);
+  git(root,['commit','-qm','baseline']);
+  git(root,['mv','firmware/image.BIN','firmware/image.txt']);
+  write(root,'firmware/image.txt',padding+privateSentinel+'-after\n');
+  git(root,['add','--','firmware/image.txt']);
+  const snapshot=await collectAndGenerate(root);
+  assert.match(snapshot.diff,/^rename from firmware\/image\.BIN$/m);
+  assert.ok(snapshot.diff.includes(privateSentinel));
+  assert.deepEqual(snapshot.files,['firmware/image.txt']);
+  assert.deepEqual(snapshot.prepared.binaryPaths,['firmware/image.txt']);
+  assert.equal(snapshot.prepared.sourceFileCount,0);
+  assert.equal(snapshot.prepared.sourceDiff,'');
+  let calls=0;
+  const deterministic=createCommitRuntime({ui,runPreparedProcess:async()=>{calls++;throw new Error('unexpected model process');}});
+  const options={language:'en',subjectMaxLength:72,maxBodyChars:2000,scopePolicy:'flexible',scopes:[],extraInstructions:''};
+  const result=await deterministic.generateCommit(snapshot.prepared,options,'','',[]);
+  assert.equal(calls,0);
+  assert.equal(result.executionMeta.modelCalls,0);
+});

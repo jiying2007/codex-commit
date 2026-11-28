@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.6.16
+
+- Adopt immutable Safe Core 4.18.16 (`356f1d6871a58ff5c419d67d8c939a8c17e3a1db`) and its exact runtime digest `10b8c8faeb096073620171f5ac5769264b605372a597d0af761e4d02f897953a`.
+- Preserve metadata-only classification for text-forced binary renames to source-like suffixes; add a native Git consumer regression for bounded semantic input and the deterministic zero-model path.
+
 ## 4.6.15
 
 - Adopt exact immutable Core 4.18.15 (runtime digest `9331f48aa1e943293a5d89371df68bb3d688937cf62c5b90442bdca5c128e39d`), synchronizing the shared workflow and policy schema pins. Preserve deterministic metadata-only generation, bounded semantic requests, snapshot and receipt checks.
