@@ -42,7 +42,7 @@ See [Getting Started](docs/GETTING_STARTED.md) for installation, configuration a
 - Safe Contract v2 runs Codex ephemeral/read-only/no-approval with shell/web/apps/multi-agent/plugins/hooks/goals/memories/dependency installation disabled;
 - no source edit, commit or push side effect.
 
-Shared safety/runtime and repository-policy validation come only from the exact commit-pinned **Codex Safe Core 4.18.16** submodule at `356f1d6871a58ff5c419d67d8c939a8c17e3a1db`.
+Shared safety/runtime and repository-policy validation come only from the exact commit-pinned **Codex Safe Core 4.18.17** submodule at `d5912e79a972406125d5f8b7196b2f25bcfca4b4`.
 
 ## Repository policy
 
@@ -50,7 +50,7 @@ The only repository policy is committed `.codex-safe.json` with `schemaVersion: 
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/jiying2007/codex-safe-core/356f1d6871a58ff5c419d67d8c939a8c17e3a1db/codex-safe.schema.json",
+  "$schema": "https://raw.githubusercontent.com/jiying2007/codex-safe-core/d5912e79a972406125d5f8b7196b2f25bcfca4b4/codex-safe.schema.json",
   "schemaVersion": 4,
   "commit": {
     "language": "en",
