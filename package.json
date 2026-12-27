@@ -361,7 +361,7 @@
   "icon": "images/icon.png",
   "overrides": {
     "@vscode/vsce": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.10"
     }
   }
 }

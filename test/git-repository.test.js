@@ -39,7 +39,8 @@ const repo = createGitRepository({
   assert.deepStrictEqual(await repo.getStagedPaths('/repo'), stagedPaths);
   assert.match(await repo.getStagedDiff('/repo'), /^diff --git/);
   for (const call of calls.filter(x=>x.args.includes('diff'))) {
-    for (const flag of ['-M','-C','--no-relative','--src-prefix=a/','--dst-prefix=b/','--no-color','--no-ext-diff','--no-textconv']) assert.ok(call.args.includes(flag),flag);
+    assert.deepStrictEqual(call.args.slice(0, 5), ['-c', 'core.quotePath=false', '-c', 'diff.relative=false', 'diff']);
+    for (const flag of ['-M','-C','--src-prefix=a/','--dst-prefix=b/','--no-color','--no-ext-diff','--no-textconv']) assert.ok(call.args.includes(flag),flag);
   }
   const fingerprint = crypto.createHash('sha256').update(indexBytes).digest('hex');
   assert.strictEqual(await repo.getIndexFingerprint('/repo'), fingerprint);
