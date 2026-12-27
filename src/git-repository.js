@@ -40,7 +40,7 @@ function decodeGitRootOutput(stdout) {
 // runner. Match Review's a/b prefixes and rename/copy semantics.
 function canonicalDiffArgs(args) {
   if (args[0] !== 'diff') return args;
-  return ['-c', 'core.quotePath=false', 'diff', '-M', '-C', '--no-relative',
+  return ['-c', 'core.quotePath=false', '-c', 'diff.relative=false', 'diff', '-M', '-C',
     '--src-prefix=a/', '--dst-prefix=b/', '--no-color', '--submodule=short',
     '--no-ext-diff', '--no-textconv', ...args.slice(1)];
 }

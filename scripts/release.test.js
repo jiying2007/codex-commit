@@ -145,7 +145,11 @@ assert.match(marketplace,/gh release download/);
 assert.match(marketplace,/sha256sum -c SHA256SUMS/);
 assert.match(marketplace,/gh attestation verify .* -R "\$GITHUB_REPOSITORY"/);
 assert.match(marketplace,/node node_modules\/@vscode\/vsce\/vsce publish --packagePath/);
-assert.match(marketplace,new RegExp(`distribution-receipt\\.yml@${contract.safeCoreCommit}`));
+const releasedGovernanceCore = '1f7b476e3157569ebb61871ae20da4dc7a7d6e00';
+for (const [caller, workflow] of [['ci', 'family-release-guard'], ['release-integrity', 'consumer-release-integrity'], ['marketplace', 'distribution-receipt']]) {
+  const source = fs.readFileSync(path.join(root, '.github', 'workflows', caller + '.yml'), 'utf8');
+  assert.ok(source.includes('jiying2007/codex-safe-core/.github/workflows/' + workflow + '.yml@' + releasedGovernanceCore), workflow);
+}
 assert.match(marketplace,/channel: vscode-marketplace/);
 assert.doesNotMatch(marketplace,/npm run package|vsce package/,'Marketplace must publish exact GitHub Release VSIX without rebuilding');
 const renovate=JSON.parse(fs.readFileSync(path.join(root,'renovate.json'),'utf8'));
