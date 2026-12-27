@@ -46,7 +46,7 @@ npm run release:push
 
 The local helper prepares exactly `package.json`, `package-lock.json`, `product-contract.json`, and `CHANGELOG.md`. It rejects inconsistent existing metadata and unrelated file changes; the product contract may change only its `productVersion` field.
 
-A committed version change on `main` owns publication. Validation jobs remain read-only; only the final release job receives `contents: write`, `id-token: write`, and `attestations: write`. Third-party Actions remain immutable full-SHA pinned.
+Open a PR from the pushed release branch and merge after `CI Gate` passes. Then run **Release** manually on `main`. Validation jobs remain read-only; only the final release job receives `contents: write`, `id-token: write`, and `attestations: write`. Third-party Actions remain immutable full-SHA pinned.
 
 ## Package boundary
 
