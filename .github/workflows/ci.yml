@@ -24,8 +24,6 @@ jobs:
           persist-credentials: false
       - name: Check out the admitted Core release
         uses: ./.github/actions/checkout-core
-        with:
-          read-token: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.22.2'
@@ -46,8 +44,6 @@ jobs:
           persist-credentials: false
       - name: Check out the admitted Core release
         uses: ./.github/actions/checkout-core
-        with:
-          read-token: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.22.2'
@@ -75,8 +71,6 @@ jobs:
           persist-credentials: false
       - name: Check out the admitted Core release
         uses: ./.github/actions/checkout-core
-        with:
-          read-token: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.22.2'
@@ -96,8 +90,6 @@ jobs:
           persist-credentials: false
       - name: Check out the admitted Core release
         uses: ./.github/actions/checkout-core
-        with:
-          read-token: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.22.2'
@@ -135,8 +127,6 @@ jobs:
       contents: read
       security-events: write
     uses: ./.github/workflows/codeql.yml
-    secrets:
-      CODEX_SAFE_FAMILY_READ_TOKEN: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
 
   dependency-review:
     if: github.event_name == 'pull_request'
@@ -147,8 +137,6 @@ jobs:
           persist-credentials: false
       - name: Check out the admitted Core release
         uses: ./.github/actions/checkout-core
-        with:
-          read-token: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 22.22.2
@@ -181,8 +169,6 @@ jobs:
           fetch-depth: 0
       - name: Check out the admitted Core release
         uses: ./.github/actions/checkout-core
-        with:
-          read-token: ${{ secrets.CODEX_SAFE_FAMILY_READ_TOKEN }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22.22.2'
